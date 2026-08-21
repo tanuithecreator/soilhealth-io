@@ -32,12 +32,15 @@ export function useSoilQuery() {
         const result = await queryLocation(lat, lng);
         setQueryResult(result);
 
-        // Warn if some sources returned errors alongside results
-        if (result.errors.length > 0 && result.results.length > 0) {
+        // Only a genuine failure is worth interrupting for. A source with no
+        // coverage here, or one this deployment has not configured, is an
+        // expected outcome the status badges already explain.
+        const failed = result.errors.filter((e) => e.kind === 'failed');
+        if (failed.length > 0 && result.results.length > 0) {
           addToast({
             type: 'warning',
             title: 'Some sources failed',
-            message: result.errors.map((e) => e.source).join(', ') + ' did not respond',
+            message: failed.map((e) => e.source).join(', ') + ' did not respond',
           });
         }
 
@@ -55,9 +58,9 @@ export function useSoilQuery() {
           lng,
           results: [],
           errors: [
-            { source: 'isda', message: 'Query failed' },
-            { source: 'soilgrids', message: 'Query failed' },
-            { source: 'hwsd', message: 'Query failed' },
+            { source: 'isda', message: 'Query failed', kind: 'failed' },
+            { source: 'soilgrids', message: 'Query failed', kind: 'failed' },
+            { source: 'hwsd', message: 'Query failed', kind: 'failed' },
           ],
           cached: false,
         });

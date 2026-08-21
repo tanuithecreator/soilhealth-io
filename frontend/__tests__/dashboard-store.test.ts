@@ -19,7 +19,7 @@ function multi(results: SoilQueryResult[], errors: SourceId[] = []): MultiSource
     lat: 0,
     lng: 30,
     results,
-    errors: errors.map((source) => ({ source, message: 'unavailable' })),
+    errors: errors.map((source) => ({ source, message: 'unavailable', kind: 'failed' as const })),
     cached: false,
   };
 }

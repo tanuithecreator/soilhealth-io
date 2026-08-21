@@ -8,6 +8,7 @@
  */
 
 import type { DepthLayer, SoilPropertyId, SoilPropertyValue, SoilQueryResult } from '@soilhealth/shared';
+import { SourceUnavailableError } from '../errors';
 
 // ── Constants ──
 
@@ -304,7 +305,8 @@ export async function querySoilGrids(
   // returning HTTP 200 with every value null. Report that as unavailable
   // rather than a successful query that happens to carry nothing.
   if (Object.keys(properties).length === 0) {
-    throw new Error(
+    throw new SourceUnavailableError(
+      'no_data',
       `SoilGrids has no data for this location (${lat}, ${lng}) — coverage is masked over urban and water pixels.`,
     );
   }

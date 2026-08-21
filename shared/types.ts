@@ -67,11 +67,23 @@ export interface SoilQueryResult {
   };
 }
 
+/**
+ * Why a source produced nothing. `no_data` and `unconfigured` are expected
+ * states the UI shows neutrally; only `failed` indicates something broken.
+ */
+export type SourceFailureKind = 'no_data' | 'unconfigured' | 'failed';
+
+export interface SourceFailure {
+  source: SourceId;
+  message: string;
+  kind: SourceFailureKind;
+}
+
 export interface MultiSourceQueryResult {
   lat: number;
   lng: number;
   results: SoilQueryResult[];
-  errors: { source: SourceId; message: string }[];
+  errors: SourceFailure[];
   cached: boolean;
 }
 

@@ -16,10 +16,12 @@ export function SourceStatusBar() {
         const hasResult = queryResult?.results.some((r) => r.source === source.id);
         const error = queryResult?.errors.find((e) => e.source === source.id);
 
+        // A masked pixel or absent credentials is an expected state, not a
+        // fault — only a genuine failure earns the red badge.
         let status: 'loading' | 'ok' | 'error' | 'unavailable' = 'loading';
         if (!isLoading && queryResult) {
           if (hasResult) status = 'ok';
-          else if (error) status = 'error';
+          else if (error) status = error.kind === 'failed' ? 'error' : 'unavailable';
           else status = 'unavailable';
         }
 

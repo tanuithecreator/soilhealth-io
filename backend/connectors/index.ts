@@ -5,7 +5,14 @@
  * and collects results and errors into a MultiSourceQueryResult.
  */
 
-import type { DepthLayer, MultiSourceQueryResult, SourceId, SoilQueryResult } from '@soilhealth/shared';
+import type {
+  DepthLayer,
+  MultiSourceQueryResult,
+  SourceFailure,
+  SourceId,
+  SoilQueryResult,
+} from '@soilhealth/shared';
+import { failureKindOf } from '../errors';
 import { queryISDA } from './isda';
 import { querySoilGrids } from './soilgrids';
 import { queryHWSD } from './hwsd';
@@ -82,7 +89,7 @@ export async function queryAllSources(
   );
 
   const results: SoilQueryResult[] = [];
-  const errors: { source: SourceId; message: string }[] = [];
+  const errors: SourceFailure[] = [];
 
   settled.forEach((outcome, idx) => {
     const sourceId = requested[idx];
@@ -92,6 +99,7 @@ export async function queryAllSources(
       errors.push({
         source: sourceId,
         message: outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason),
+        kind: failureKindOf(outcome.reason),
       });
     }
   });

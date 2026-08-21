@@ -14,6 +14,7 @@
  */
 
 import type { DepthLayer, SoilQueryResult } from '@soilhealth/shared';
+import { SourceUnavailableError } from '../errors';
 
 /**
  * Query HWSD v2 for soil properties at a given coordinate.
@@ -25,7 +26,8 @@ export async function queryHWSD(
   _lng: number,
   _depth?: DepthLayer,
 ): Promise<SoilQueryResult> {
-  throw new Error(
+  throw new SourceUnavailableError(
+    'unconfigured',
     'HWSD v2 is not yet available — the IIASA database has not been ingested. ' +
       'Use SoilGrids (global) or iSDAsoil (Africa) instead.',
   );

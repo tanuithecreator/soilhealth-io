@@ -13,6 +13,7 @@
  */
 
 import type { DepthLayer, SoilPropertyValue, SoilQueryResult } from '@soilhealth/shared';
+import { SourceUnavailableError } from '../errors';
 
 // ── Constants ──
 
@@ -89,7 +90,8 @@ async function getToken(): Promise<string> {
   const password = process.env.ISDA_PASSWORD;
 
   if (!email || !password) {
-    throw new Error(
+    throw new SourceUnavailableError(
+      'unconfigured',
       'ISDA_EMAIL and ISDA_PASSWORD must be set to query iSDAsoil. ' +
         'Register at https://isda-africa.com/isdasoil for free credentials.',
     );
@@ -186,7 +188,8 @@ export async function queryISDA(
   depth: DepthLayer = DEFAULT_DEPTH,
 ): Promise<SoilQueryResult> {
   if (!isInAfrica(lat, lng)) {
-    throw new Error(
+    throw new SourceUnavailableError(
+      'no_data',
       `iSDAsoil only covers Africa. Coordinates (${lat}, ${lng}) are outside the coverage area ` +
         `(lat ${AFRICA_LAT_MIN}..${AFRICA_LAT_MAX}, lng ${AFRICA_LNG_MIN}..${AFRICA_LNG_MAX}).`,
     );

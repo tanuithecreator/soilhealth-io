@@ -72,7 +72,7 @@ describe('queryAllSources', () => {
     expect(queryHWSD).toHaveBeenCalledOnce();
     expect(result.results).toHaveLength(0);
     expect(result.errors).toEqual([
-      { source: 'hwsd', message: 'HWSD v2 is not yet available' },
+      { source: 'hwsd', message: 'HWSD v2 is not yet available', kind: 'failed' },
     ]);
   });
 
